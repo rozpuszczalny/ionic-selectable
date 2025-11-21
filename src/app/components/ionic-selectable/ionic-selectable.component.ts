@@ -3,7 +3,7 @@ import { Component, ContentChild, DoCheck, ElementRef, EventEmitter, HostBinding
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonItem, ModalController, Platform } from '@ionic/angular';
 import { AnimationBuilder, ModalOptions } from '@ionic/core';
-import { Subscription } from 'rxjs';
+import { BehaviorSubject, map, Subscription } from 'rxjs';
 import { IonicSelectableAddItemTemplateDirective } from './ionic-selectable-add-item-template.directive';
 import { IonicSelectableCloseButtonTemplateDirective } from './ionic-selectable-close-button-template.directive';
 import { IonicSelectableFooterTemplateDirective } from './ionic-selectable-footer-template.directive';
@@ -116,6 +116,14 @@ export class IonicSelectableComponent implements ControlValueAccessor, OnInit, D
   _itemToAdd: any = null;
   _footerButtonsCount = 0;
   _hasFilteredItems = false;
+
+  /***
+   * Virtual Scroll will behave weirdly if provided statis value and filtering for items
+   */
+  private _filteredGroupsSubject = new BehaviorSubject<any[]>([{ items: [] }]);
+  public virtualScrollItems$ = this._filteredGroupsSubject.pipe(
+    map(groups => groups[0]?.items || [])
+  );
 
   /**
    * Text of [Ionic Label](https://ionicframework.com/docs/api/label).
@@ -995,6 +1003,7 @@ export class IonicSelectableComponent implements ControlValueAccessor, OnInit, D
       }
 
       this._filteredGroups = groups;
+      this._filteredGroupsSubject.next(this._filteredGroups);
       this._hasFilteredItems = !this._areGroupsEmpty(groups);
       this._emitOnSearchSuccessOrFail(this._hasFilteredItems);
     }
@@ -1260,6 +1269,7 @@ export class IonicSelectableComponent implements ControlValueAccessor, OnInit, D
 
     this._groups = groups;
     this._filteredGroups = this._groups;
+    this._filteredGroupsSubject.next(this._filteredGroups);
     this._hasFilteredItems = !this._areGroupsEmpty(this._filteredGroups);
   }
 
