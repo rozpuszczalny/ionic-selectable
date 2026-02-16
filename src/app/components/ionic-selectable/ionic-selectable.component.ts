@@ -118,7 +118,7 @@ export class IonicSelectableComponent implements ControlValueAccessor, OnInit, D
   _hasFilteredItems = false;
 
   /***
-   * Virtual Scroll will behave weirdly if provided statis value and filtering for items
+   * Virtual Scroll will behave weirdly if provided static value and filtering for items
    */
   private _filteredGroupsSubject = new BehaviorSubject<any[]>([{ items: [] }]);
   public virtualScrollItems$ = this._filteredGroupsSubject.pipe(
