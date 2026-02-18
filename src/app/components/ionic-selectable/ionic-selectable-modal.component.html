@@ -102,7 +102,7 @@
     (ionInfinite)="selectComponent._getMoreItems()">
     <ion-infinite-scroll-content></ion-infinite-scroll-content>
   </ion-infinite-scroll>
-  <rx-virtual-scroll-viewport *ngIf="selectComponent.hasVirtualScroll" [dynamic]="itemHeightFn">
+  <rx-virtual-scroll-viewport *ngIf="selectComponent.hasVirtualScroll && selectComponent._hasFilteredItems" [dynamic]="itemHeightFn">
     <div class="ionic-selectable-virtual-box" *rxVirtualFor="let item of selectComponent.virtualScrollItems$; trackBy selectComponent.virtualScrollTrackBy; let index = index;">
       <ng-container *ngIf="selectComponent.virtualScrollHeaderFn">
         <ion-item-divider *ngIf="getHeader(item, index, selectComponent._filteredGroups[0].items) as header" [color]="selectComponent.groupColor ? selectComponent.groupColor : null">
